@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth" id="html-root">
+<html lang="fr" class="scroll-smooth light" id="html-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -92,6 +92,12 @@
         .light .text-gray-400 { color: #64748b !important; }
         .light .text-gray-500 { color: #94a3b8 !important; }
         .light .text-white { color: #0f172a !important; }
+        .light .bg-blue-600.text-white { color: #ffffff !important; }
+        .light .text-blue-300 { color: #1d4ed8 !important; }
+        .light .text-purple-300 { color: #7e22ce !important; }
+        .light .text-sky-300 { color: #0369a1 !important; }
+        .light .text-red-300 { color: #b91c1c !important; }
+        .light .text-pink-300 { color: #be185d !important; }
         .light .border-white\/10 { border-color: rgba(0, 0, 0, 0.1) !important; }
 
         /* Style des barres de défilement personnalisées */
@@ -141,7 +147,7 @@
                 </button>
                 <!-- Bouton Light/Dark Mode -->
                 <button id="theme-toggle" onclick="toggleTheme()" class="glass w-9 h-9 rounded-full flex items-center justify-center text-sm text-yellow-400 hover:scale-110 transition-all" title="Changer le mode d'affichage">
-                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
                 </button>
                 <a href="#contact" class="hidden sm:flex bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all shadow-lg shadow-blue-600/20 items-center gap-2">
                     <span data-fr="Me contacter" data-en="Contact me">Me contacter</span>
@@ -861,10 +867,10 @@
             }
         }
 
-        // Restauration du thème au chargement
-        if (localStorage.getItem('theme') === 'light') {
-            document.getElementById('html-root').classList.add('light');
-            document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+        // Thème clair par défaut ; le visiteur peut passer en sombre
+        if (localStorage.getItem('theme') === 'dark') {
+            document.getElementById('html-root').classList.remove('light');
+            document.getElementById('theme-icon').className = 'fa-solid fa-sun';
         }
 
         // Gestion de la traduction (Français <-> Anglais)
