@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalile Service - Guide Citoyen</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icônes Modernes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION (Format Site Web) -->
+    <header class="web-header">
+        <div class="nav-container">
+            <!-- Logo Demandé : Administration + Cahier/Document -->
+            <div class="logo-area">
+                <div class="logo-icons">
+                    <i data-lucide="landmark" class="icon-admin"></i>
+                    <i data-lucide="notebook" class="icon-book"></i>
+                </div>
+                <span class="site-name">Dalile Service</span>
+            </div>
+
+            <!-- Sélecteur de Langues et Thème -->
+            <div class="nav-actions">
+                <div class="language-selector">
+                    <select id="lang-select" aria-label="Choisir la langue">
+                        <option value="fr">Français 🇫🇷</option>
+                        <option value="ar">العربية 🇲🇦</option>
+                        <option value="en">English 🇬🇧</option>
+                    </select>
+                </div>
+                <button id="theme-toggle" class="theme-btn">
+                    <i data-lucide="moon" class="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ZONE PRINCIPALE DU SITE -->
+    <main class="main-content">
+        
+        <!-- ÉCRAN D'ACCUEIL / BANNIÈRE -->
+        <section class="hero-section">
+            <h1 id="hero-title">Votre guide administratif citoyen</h1>
+            <p id="hero-desc">Toutes les démarches, documents, tarifs et rendez-vous en un seul clic.</p>
+        </section>
+
+        <!-- GRILLE DES 4 SERVICES CITOYENS -->
+        <section class="services-section">
+            <h2 class="section-title" id="services-title">Services Disponibles</h2>
+            
+            <div class="services-grid">
+                
+                <!-- Service 1 : CNIE -->
+                <div class="service-card" onclick="openService('cnie')">
+                    <div class="card-header-ios blue">
+                        <i data-lucide="id-card"></i>
+                    </div>
+                    <h3>Carte d'Identité (CNIE)</h3>
+                    <p>Création ou renouvellement de la carte nationale.</p>
+                    <span class="arrow-link">Voir la démarche <i data-lucide="arrow-right"></i></span>
+                </div>
+
+                <!-- Service 2 : Passeport -->
+                <div class="service-card" onclick="openService('passport')">
+                    <div class="card-header-ios sky">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3>Passeport Biométrique</h3>
+                    <p>Demande, timbre fiscal et retrait du passeport.</p>
+                    <span class="arrow-link">Voir la démarche <i data-lucide="arrow-right"></i></span>
+                </div>
+
+                <!-- Service 3 : Permis -->
+                <div class="service-card" onclick="openService('driver')">
+                    <div class="card-header-ios green">
+                        <i data-lucide="car"></i>
+                    </div>
+                    <h3>Permis de Conduire</h3>
+                    <p>Obtention, duplicata ou renouvellement du permis.</p>
+                    <span class="arrow-link">Voir la démarche <i data-lucide="arrow-right"></i></span>
+                </div>
+
+                <!-- Service 4 : Acte de Naissance -->
+                <div class="service-card" onclick="openService('birth')">
+                    <div class="card-header-ios orange">
+                        <i data-lucide="file-digit"></i>
+                    </div>
+                    <h3>Acte de Naissance</h3>
+                    <p>Demande de copie intégrale ou d'extrait d'acte.</p>
+                    <span class="arrow-link">Voir la démarche <i data-lucide="arrow-right"></i></span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PANNEAU DES DÉTAILS DE LA DÉMARCHE (Dynamique) -->
+        <section id="details-panel" class="details-panel hidden">
+            <div class="panel-header">
+                <h2 id="panel-title">Détails de la démarche</h2>
+                <button onclick="closePanel()" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="panel-body">
+                <!-- Documents nécessaires -->
+                <div class="detail-box">
+                    <h4><i data-lucide="folder-open"></i> Documents requis</h4>
+                    <ul id="req-docs"></ul>
+                </div>
+
+                <!-- Plan d'action / Lieux et étapes -->
+                <div class="detail-box">
+                    <h4><i data-lucide="map-pin"></i> Circuit & Administration</h4>
+                    <p id="req-steps"></p>
+                </div>
+
+                <!-- Prix et Frais -->
+                <div class="detail-box">
+                    <h4><i data-lucide="banknote"></i> Frais & Tarifs</h4>
+                    <p id="req-price" class="price-tag"></p>
+                </div>
+
+                <!-- Lien vers le site web officiel -->
+                <div class="detail-box" id="link-box">
+                    <h4><i data-lucide="globe"></i> Portail Officiel en ligne</h4>
+                    <a href="#" id="req-link" target="_blank" class="official-link">Accéder au site officiel <i data-lucide="external-link"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION CONTACTS & NUMÉROS VERTS -->
+        <section class="support-section">
+            <h2 class="section-title">Support & Contacts d'urgence</h2>
+            <div class="support-grid">
+                <a href="tel:0537718888" class="support-card">
+                    <i data-lucide="phone" class="phone-icon"></i>
+                    <div>
+                        <span>Ligne Principale</span>
+                        <strong>05 37 71 88 88</strong>
+                    </div>
+                </a>
+                <a href="tel:1027" class="support-card emergency">
+                    <i data-lucide="phone-call" class="phone-icon"></i>
+                    <div>
+                        <span>Numéro Vert / Support</span>
+                        <strong>10 27</strong>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTEGRATION DU CHATBOT (Bouton et Fenêtre) -->
+    <div id="chatbot-container">
+        <button id="chatbot-bubble" onclick="toggleChatbot()">
+            <i data-lucide="message-circle"></i>
+        </button>
+        <div id="chatbot-window" class="hidden">
+            <div class="chat-header">
+                <h3>Assistant Dalile</h3>
+                <button onclick="toggleChatbot()">&times;</button>
+            </div>
+            <div id="chat-logs" class="chat-logs">
+                <div class="msg bot">Bonjour ! Comment puis-je vous aider dans vos démarches aujourd'hui ?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Posez votre question...">
+                <button onclick="sendMessage()"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
